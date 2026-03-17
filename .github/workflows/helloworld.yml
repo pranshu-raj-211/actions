@@ -1,0 +1,23 @@
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  echohello:
+    runs-on: ubuntu-slim
+    steps:
+      - run: echo "america ya"
+      - run: echo "hallo"
+      - run: echo "hallo"
+      - run: echo "hallo"
+      - run: echo "hallo"
+
+      - name: Checkout
+        uses: actions/checkout@v6.0.2
+
+      - name: List
+        run: |
+          echo "${{ github.repository }} contains the files"
+          tree
